@@ -1,13 +1,8 @@
 import './index.css'
 
 const TodoItem = props => {
-  const {
-    todoDetails,
-    deleteTodo,
-    toggleComplete,
-    toggleEdit,
-    updateTodoTitle,
-  } = props
+  const {todoDetails, deleteTodo, toggleComplete, toggleEdit, updateTodoTitle} =
+    props
   const {id, title, isCompleted, isEditing} = todoDetails
 
   const onDelete = () => {
@@ -27,18 +22,18 @@ const TodoItem = props => {
   }
 
   return (
-    <li className="todo-item">
+    <li className='todo-item'>
       <input
-        type="checkbox"
-        className="todo-checkbox"
+        type='checkbox'
+        className='todo-checkbox'
         checked={isCompleted}
         onChange={onToggleComplete}
       />
 
       {isEditing ? (
         <input
-          type="text"
-          className="todo-edit-input"
+          type='text'
+          className='todo-edit-input'
           value={title}
           onChange={onChangeTitle}
         />
@@ -48,19 +43,11 @@ const TodoItem = props => {
         </p>
       )}
 
-      <button
-        type="button"
-        className="edit-button"
-        onClick={onToggleEdit}
-      >
+      <button type='button' className='edit-button' onClick={onToggleEdit}>
         {isEditing ? 'Save' : 'Edit'}
       </button>
 
-      <button
-        type="button"
-        className="delete-button"
-        onClick={onDelete}
-      >
+      <button type='button' className='delete-button' onClick={onDelete}>
         Delete
       </button>
     </li>
